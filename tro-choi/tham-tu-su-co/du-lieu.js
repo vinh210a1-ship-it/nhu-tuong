@@ -53,7 +53,7 @@ var NGUYEN_NHAN = [
 		vi: 'Dầu tan một ít trong nước khuếch tán từ giọt nhỏ sang giọt lớn.',
 		bang: 'Đồ thị d₄₃³ theo thời gian là đường thẳng; pha dầu là hương liệu, tinh dầu hoặc TAG mạch ngắn.',
 		sua: 'Trộn thêm dầu không tan trong nước (dầu bắp, MCT) vào pha dầu.',
-		suaNguon: 'Với tinh dầu húng tây cần ≥ 60% dầu bắp hoặc ≥ 50% MCT trong pha dầu',
+		suaNguon: 'Với tinh dầu húng tây cần ≥ 60% dầu bắp hoặc ≥ 50% MCT (theo khối lượng) trong pha dầu',
 		nguon: ['chang2012', 'Chang 2012'],
 		kiem: 'Độ dốc của đường d³ theo thời gian giảm gần về 0.',
 		bai: ['nhu-tuong/mat-on-dinh/', 'Mất ổn định: Ostwald ripening'],

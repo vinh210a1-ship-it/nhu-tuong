@@ -1,6 +1,6 @@
 // Phép kiểm nội dung và luật của game (chạy: node kiem/kiem-ho-so.mjs). Không cần cài gì.
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const D = require('../du-lieu.js');
 const { taoLuat } = require('../luat.js');
@@ -58,8 +58,17 @@ for (const [m, ly] of [[/setInterval|setTimeout/, 'đồng hồ, đếm giờ'],
 	if (m.test(ma)) sai(`tro-choi.js có ${ly}`);
 }
 
-// 7. Nhãn N chỉ dùng khóa đã có trên web (danh sách chép từ nguon/nguon.csv của repo nhu-tuong)
-const KHOA_WEB = ['gumus2017', 'chang2012'];
+// 7. Nhãn N chỉ dùng khóa có trong nguon/nguon.json của repo nhu-tuong.
+//    Nếu thư mục game bị tách khỏi repo (không còn nguon.json) thì dùng danh sách dự phòng đã đối chiếu tay.
+const DU_PHONG = ['gumus2017', 'chang2012'];
+let KHOA_WEB;
+const duongNguon = new URL('../../../nguon/nguon.json', import.meta.url);
+if (existsSync(duongNguon)) {
+	KHOA_WEB = JSON.parse(readFileSync(duongNguon, 'utf8')).map((x) => x.khoa);
+} else {
+	console.warn('Không thấy nguon/nguon.json: dùng danh sách khóa dự phòng ' + DU_PHONG.join(', '));
+	KHOA_WEB = DU_PHONG;
+}
 const tatCa = readFileSync(new URL('../du-lieu.js', import.meta.url), 'utf8');
 for (const m of tatCa.matchAll(/nhan\('N', '([^']+)'/g)) if (!KHOA_WEB.includes(m[1])) sai(`khóa nguồn lạ ${m[1]}`);
 for (const n of D.NGUYEN_NHAN) if (n.nguon && !KHOA_WEB.includes(n.nguon[0])) sai(`khóa nguồn lạ ${n.nguon[0]}`);

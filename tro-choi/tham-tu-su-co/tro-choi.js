@@ -74,7 +74,7 @@
 			if (!cauOn && !o.xong && bayGio - o.luc >= CACH_ON) cauOn = Number(k);
 		});
 		var html = '<h1>Thám tử sự cố</h1>' +
-			'<p class="phu">Mẻ nhũ tương này hỏng vì đâu? Chọn phép thử, đọc kết quả, loại trừ giả thuyết, rồi chốt nguyên nhân và cách sửa. Mỗi hồ sơ khoảng 5–10 phút.</p>';
+			'<p class="phu">Mẻ nhũ tương này hỏng vì đâu? Chọn phép thử, đọc kết quả, loại trừ giả thuyết, rồi chốt nguyên nhân và cách sửa. Mỗi hồ sơ ước chừng 5–10 phút (chưa đo trên người chơi thật).</p>';
 		if (cauOn) {
 			var h = hoSo(cauOn);
 			html += '<section class="the on" aria-labelledby="on-t"><h2 id="on-t" class="nho">Câu ôn từ hồ sơ "' + esc(h.ten) + '"</h2>' +
@@ -104,7 +104,8 @@
 	function chanTrang() {
 		return '<footer class="chan"><p>Nhãn: ' + nhan('G') + ' kết quả mô phỏng theo bảng chẩn đoán của web (bảng đó tổng hợp từ cơ chế, chưa phải số đo một sản phẩm cụ thể); ' +
 			nhan('T') + ' số tính minh họa bằng công thức; ' + nhan('N') + ' có nguồn. Mã mẫu, số ngày, lời khách trong hồ sơ là bối cảnh giả định.</p>' +
-			'<p>Không có chuỗi ngày, bảng xếp hạng hay đồng hồ đếm giờ. Tiến độ chỉ lưu trong trình duyệt này. <button class="lien" data-xoa>Xóa tiến độ</button></p></footer>';
+			'<p>Không có chuỗi ngày, bảng xếp hạng hay đồng hồ đếm giờ. Tiến độ chỉ lưu trong trình duyệt này. <button class="lien" data-xoa-hoi>Xóa tiến độ</button></p>' +
+			'<p id="xoa-xac-nhan" hidden>Xóa hết hồ sơ đã giải và câu ôn trong trình duyệt này? Không lấy lại được. <button class="nut phu-nut" data-xoa>Xóa</button> <button class="lien" data-xoa-thoi>Thôi, giữ lại</button></p></footer>';
 	}
 
 	// ---------- màn hồ sơ ----------
@@ -287,6 +288,8 @@
 		if (d.hoSo) batDau(Number(d.hoSo));
 		else if ('ngauNhien' in d) hoSoNgauNhien();
 		else if ('veDau' in d) veDau();
+		else if ('xoaHoi' in d) { var xn = document.getElementById('xoa-xac-nhan'); xn.hidden = false; xn.querySelector('[data-xoa]').focus(); }
+		else if ('xoaThoi' in d) { document.getElementById('xoa-xac-nhan').hidden = true; var nx = goc.querySelector('[data-xoa-hoi]'); if (nx) nx.focus(); }
 		else if ('xoa' in d) { ghiTienDo({ giai: {}, on: {} }); veDau(); }
 		else if (d.gach) { st.gach[d.gach] = !st.gach[d.gach]; veHoSo(); var x = goc.querySelector('[data-gach="' + d.gach + '"]'); if (x) x.focus(); }
 		else if (d.chay) { st.dangChay = d.chay; veHoSo(); var q = goc.querySelector('[data-doan]'); if (q) q.focus(); }
