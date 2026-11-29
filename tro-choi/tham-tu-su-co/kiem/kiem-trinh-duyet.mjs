@@ -78,6 +78,13 @@ for (const [rong, nen] of [[390, 'light'], [390, 'dark'], [1280, 'light']]) {
 		await trang.click('[data-on][data-dung="1"]');
 		if (!(await trang.textContent('#on-kq')).includes('Đúng')) sai('câu ôn đúng không báo đúng');
 	}
+	// xóa tiến độ phải hỏi lại trước khi xóa
+	await trang.click('[data-xoa-hoi]');
+	await trang.click('[data-xoa-thoi]');
+	if (!(await trang.textContent('main')).includes('đã giải 6/6')) sai('bấm "Thôi" mà vẫn bị xóa');
+	await trang.click('[data-xoa-hoi]');
+	await trang.click('[data-xoa]');
+	if (!(await trang.textContent('main')).includes('đã giải 0/6')) sai('xác nhận xóa mà không xóa');
 	if (loiTrang.length) sai(`${rong}px ${nen}: lỗi trang: ${loiTrang.join(' | ')}`);
 	await ctx.close();
 }
