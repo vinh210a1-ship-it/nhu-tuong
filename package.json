@@ -8,7 +8,7 @@
     "chuan-bi": "node scripts/chuan-bi-noi-dung.mjs",
     "dev": "npm run chuan-bi && astro dev",
     "build": "npm run chuan-bi && astro build",
-    "kiem": "node scripts/kiem-may-tinh.mjs && node scripts/kiem-phong-lab.mjs && node scripts/kiem-hinh.mjs && node scripts/kiem-do-thi.mjs && node scripts/kiem-bai-giai.mjs && node scripts/kiem-muc-doc.mjs",
+    "kiem": "node scripts/kiem-may-tinh.mjs && node scripts/kiem-phong-lab.mjs && node scripts/kiem-hinh.mjs && node scripts/kiem-do-thi.mjs && node scripts/kiem-bai-giai.mjs && node scripts/kiem-muc-doc.mjs && node tro-choi/tham-tu-su-co/kiem/kiem-ho-so.mjs",
     "kiem-sau-build": "node scripts/kiem-sau-build.mjs && node scripts/kiem-anh-chia-se.mjs",
     "kiem-muc-doc-js": "node scripts/kiem-muc-doc-js.mjs",
     "kiem-muc-doc-hop": "node scripts/kiem-muc-doc-hop.mjs",
